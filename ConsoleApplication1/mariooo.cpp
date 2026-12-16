@@ -30,7 +30,11 @@ int main()
 	s.loadFromFile("mario_left.png");
 
 	Texture princess;
-	princess.loadFromFile("princess_peach.png");
+	princess.loadFromFile("princess_walk.png");
+
+	Texture princess_left;
+	princess_left.loadFromFile("princess_walk2.png");
+
 
 	Sprite mario;
 	mario.setTexture(f);
@@ -78,8 +82,10 @@ int main()
 	float velocityY = 0.f;
 	const float gravity = 1600.f;
 	const float jumpSpeed = 500.f;
-	const float groundY = 585.f;
+	float groundY = 585.f;
 	bool onGround = false;
+
+	FloatRect gap(640, 550, 5, 150);
 
 	while (window.isOpen())
 
@@ -115,12 +121,26 @@ int main()
 			mario.move(-0.1, 0);
 		}
 
-
+		
 
 		float dt = clock.restart().asSeconds();
 
 		velocityY += gravity * dt;
 		mario.move(0.f, velocityY * dt);
+
+		bool inGap = mario.getGlobalBounds().intersects(gap);
+
+		if (inGap) {
+			groundY = 950;
+		}
+		else {
+			groundY = 585;
+		}
+
+		if (mario.getPosition().y >= 650) {
+			mario.setPosition(0, 585);
+			velocityY = 0;
+		}
 
 		FloatRect b = mario.getGlobalBounds();
 		float bottom = b.top + b.height;
@@ -135,7 +155,7 @@ int main()
 			float marioFeet = mario.getGlobalBounds().top + mario.getGlobalBounds().height;
 			float blockTop = block.getGlobalBounds().top - 50;
 			if (marioFeet <= block.getGlobalBounds().top)
-				mario.setPosition(mario.getPosition().x, blockTop);
+			mario.setPosition(mario.getPosition().x, blockTop);
 			onGround = true;
 			velocityY = 0.f;
 		}
@@ -157,7 +177,17 @@ int main()
 			onGround = true;
 			velocityY = 0.f;
 			mario.setTexture(princess);
+			mario.setScale(0.7, 0.7);
+			if (Keyboard::isKeyPressed(Keyboard::Left)) {
+				mario.setTexture(princess_left);
+				mario.setScale(0.7, 0.7);
+			}
+
 		}
+
+
+
+		
 		//Vector2f marioview = mario.getPosition();
 		//view.setCenter(mario.getPosition().x, mario.getPosition().y);
 
