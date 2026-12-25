@@ -22,7 +22,6 @@ int main()
 	int i = 0;
 	Texture t;
 	t.loadFromFile("mario_right.png");
-
 	Texture f;
 	f.loadFromFile("look_right.png");
 
