@@ -326,7 +326,7 @@ int main()
 			float marioFeet = marioRect.top + marioRect.height;
 			float blockTop = block.getGlobalBounds().top - 50;
 			if (marioFeet <= block.getGlobalBounds().top)
-				mario.setPosition(mario.getPosition().x, blockTop);
+			mario.setPosition(mario.getPosition().x, blockTop);
 			onGround = true;
 			velocityY = 0.f;
 		}
@@ -395,6 +395,10 @@ int main()
 				velocityY = 0.f;
 			}
 		}
+
+
+
+		
 		//Vector2f marioview = mario.getPosition();
 		//view.setCenter(mario.getPosition().x, mario.getPosition().y);
 
